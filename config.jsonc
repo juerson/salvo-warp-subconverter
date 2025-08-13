@@ -1,0 +1,57 @@
+[
+  {
+    "private_key": "gNooniOzNJgWTnwLrMD1KziuKcI2jvHT1XXMRJ8HHXY=",
+    "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "address": "172.16.0.2/32,2606:4700:110:8371:2804:d3ac:58cb:ea14/128",
+    "reserved": "22,190,140",
+    "mtu": 1360, // Minimum MTU：WireGuard requires 1360 bytes for IPv6 and 1340 bytes for IPv4. MASQUE requires 1350 bytes for IPv6 and 1330 bytes for IPv4.
+    "dns": "76.76.2.0" // 这个参数，特别是wireguard的*.conf配置，dns配置1.1.1.1可能不能使用，要换成其它大厂dns或https://dnsmid.com/，能用就不要随意断开，再次连接很容易造成不能连接
+  },
+  {
+    "private_key": "4A0OrAYsqfDcKmtxSemHuzy0oGMoh2dSHenzPGO5Qlc=",
+    "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "address": "172.16.0.2/32,2606:4700:110:8e2b:7862:d71e:74d:7edf/128",
+    "reserved": "124,147,53",
+    "mtu": 1360
+  },
+  {
+    "private_key": "yBn7h5bs/4o8na6jIegRVm0Hhfv509nLqFVOSBgpEG4=",
+    "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "address": "172.16.0.2/32,2606:4700:110:8cba:429:4a8:3eb:db98/128",
+    "reserved": "105,53,140",
+    "mtu": 1360,
+    // 下面这些参数，用于wiregurad官网客户端的 "*.conf" 配置
+    // "dns": "127.0.0.1",
+    // "pre_up": "C:\\Program Files\\WireGuard\\bat\\routes-up.bat",
+    // "post_up": "C:\\Program Files\\WireGuard\\bat\\dns-up.bat",
+    // "pre_down": "C:\\Program Files\\WireGuard\\bat\\routes-down.bat",
+    // "post_down": "C:\\Program Files\\WireGuard\\bat\\routes-down.bat",
+    "allowed_ips": "0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1"
+  },
+  {
+    "private_key": "0CO02o0cP886ZEaSGvs46+jvlwaYZ69gRJoqooT4HWQ=",
+    "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "address": "172.16.0.2/32,2606:4700:110:8c8b:ac29:a26c:57d2:5af3/128",
+    "reserved": "193,202,28",
+    "mtu": 1360,
+    // "dns": "127.0.0.1",
+    // "pre_up": "C:\\Program Files\\WireGuard\\bat\\routes-up.bat",
+    // "post_up": "C:\\Program Files\\WireGuard\\bat\\dns-up.bat",
+    // "pre_down": "C:\\Program Files\\WireGuard\\bat\\routes-down.bat",
+    // "post_down": "C:\\Program Files\\WireGuard\\bat\\routes-down.bat",
+    "allowed_ips": "0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1"
+  },
+  {
+    "private_key": "gGtKQK4WBhuE7RhLl5Zgw96WoVGao1IDj4GxBFC1qko=",
+    "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "address": "172.16.0.2/32,2606:4700:110:89cb:5590:9493:4bc4:e04b/128",
+    "reserved": "208,144,142",
+    "mtu": 1360,
+    // "dns": "127.0.0.1",
+    // "pre_up": "C:\\Program Files\\WireGuard\\bat\\routes-up.bat",
+    // "post_up": "C:\\Program Files\\WireGuard\\bat\\dns-up.bat",
+    // "pre_down": "C:\\Program Files\\WireGuard\\bat\\routes-down.bat",
+    // "post_down": "C:\\Program Files\\WireGuard\\bat\\routes-down.bat",
+    "allowed_ips": "0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1"
+  }
+]

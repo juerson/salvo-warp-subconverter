@@ -1,0 +1,93 @@
+软件功能：将 CloudFlare WARP 的 wireguard 协议转换为 v2rayN/v2rayNG、NekoBox/nekoray/Throne、Clash/mihomo、Sing-Box、Hiddify-next、WireGuard 的客户端使用!
+
+web服务地址：http://${SERVER_ADDRESS}
+
+一、使用方法：
+（1）v2rayN/v2rayNG 中使用的分享链接：
+    也就是"wireguard://"的分享链接
+        http://${SERVER_ADDRESS}/sub?target=[v2,v2rayn,v2rayng]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=v2
+
+
+（2）NekoBox/nekoray/Throne for PC 中使用的分享链接：
+  - NekoRay v4.1.4 以及之前的版本，使用"nekoray://custom#"
+        http://${SERVER_ADDRESS}/sub?target=[nekoray,nekobox]&version=[0,custom]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=nekoray
+        http://${SERVER_ADDRESS}/sub?target=nekoray&version=custom 跟前一条链接效果一样
+  - NekoRay v4.1.4 - Throne 更名版本
+  1、方法一：使用"nekoray://wireguard#"
+        http://${SERVER_ADDRESS}/sub?target=[nekoray,nekobox]&version=[1,wireguard]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=nekoray&version=wireguard
+  2、方法二：使用"wg://"
+        http://${SERVER_ADDRESS}/sub?target=[throne,wg]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=wg
+  - 温馨提示：
+    "nekoray://custom#"、"nekoray://wireguard#"、"wg://" 这三种分享链接在 NekoRay v4.1.4 都能使用，后面哪个版本为止不能使用 nekoray://custom# (wiregurad协议) 的，没有全部下载检查，浪费时间，反正 Throne 更名版本不能用了。
+
+
+（3）NekoBox for Android 中使用的分享链接：
+   也就是"sn://wg?"的分享链接
+        http://${SERVER_ADDRESS}/sub?target=[sn]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=sn
+        http://${SERVER_ADDRESS}/sub?target=nekoray&version=sn 跟前一条链接效果一样
+
+
+（4）mihomo、clash 核心的订阅：
+        http://${SERVER_ADDRESS}/sub?target=[mihomo,clash]&template=[clash模板路径]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=mihomo 默认是"template/clash.yaml"的模板
+        http://${SERVER_ADDRESS}/sub?target=mihomo&template=template/clash.yaml 指定您要使用模板文件路径
+    注意：无法使用，可以尝试改模板里面的 dns.fallback，重新订阅
+
+
+（5）sing-box 核心的订阅：
+        http://${SERVER_ADDRESS}/sub?target=[singbox]&template=[singbox模板路径]&version=[0,1]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=singbox 默认不使用任何模板，不配置完整的JSON配置
+        http://${SERVER_ADDRESS}/sub?target=singbox&template=template/sing-box.jsonc 指定您要使用模板文件路径
+        http://192.168.31.33:8999/sub?target=singbox&version=endpoints 新版 sing-box 1.11.0 起，不知道怎么使用
+        http://192.168.31.33:8999/sub?target=singbox&version=outbounds 旧版 sing-box 1.10.7 以及之前的版本
+    注意：sing-box的配置模板，可能有问题，或因sing-box核心的版本差异导致导入订阅失败！自己研究！支持新旧两种版本的json样式，新版本不知道怎么使用
+
+
+（6）WireGuard官方客户端的*.conf配置信息：
+        http://${SERVER_ADDRESS}/sub?target=[wireguard]
+    示例：
+        http://${SERVER_ADDRESS}/sub?target=wireguard
+
+
+（7）Hiddify-Next 中使用：
+  http://${SERVER_ADDRESS}/sub?target=[hiddify]&version=[link,json]&ifp=[?]&ifps=[?]&ifpd=[?]&ifpm=[?]
+    1、link => warp://
+      (version参数默认是link的)导入link链接时，自动注册warp账号，自动配置hiddify对应的配置
+      示例：
+        http://${SERVER_ADDRESS}/sub?target=hiddify
+        http://${SERVER_ADDRESS}/sub?target=hiddify&ifp=1-3&ifps=10-30&ifpd=10-30&ifpm=m4
+      注意：只能一条条warp://复制到hiddify客户端，别指望批量导入，hiddify能帮你注册到warp账号，再考虑是否能使用吧！
+    2、json => {"outbounds": []}
+      这个由前面那个warp://的配置模板提取出来，使用自己的私钥等信息配置，不用重新注册。前面warp://的配置都能使用，理论这个也能使用，但是没有测试成功过，暂时保留下来。
+      示例：
+        http://${SERVER_ADDRESS}/sub?target=hiddify&version=json
+        http://${SERVER_ADDRESS}/sub?target=hiddify&version=json&ifp=1-3&ifps=10-30&ifpd=10-30&ifpm=m4
+
+
+二、其它可选参数
+  &loss=?&delay=?  用于筛选csv文件对应的数据，低于这个数字的才使用
+  &max=?           用于获取csv文件的IP:PORT的最大数量，也是拿多少个数据生成节点
+                   注意：由于目标hiddify的订阅，是warp-in-warp，将两个端点桥接一起，进行链式代理，使用两个相同的IP:PORT，故最终节点数由max设置的值乘以2
+
+三、（了解）默认最大节点数，它可以通过订阅URL的&max=?参数值修改。
+（1）v2rayN/v2rayNG：200个
+（2）NekoBox/nekoray/Throne for PC：200个
+（3）NekoBox for Android：200个
+（4）sing-box：30个
+（5）mihomo/clash：30个
+（6）Hiddify-Next: version=link => 10个（看成每条"warp://"为一个，导入客户端变成2个）; version=json => 20个
+（7）WireGuard官方客户端：20个
+  
+  

@@ -1,0 +1,136 @@
+// sing-box 1.12.0起，该配置不报错，补全endpoints：[] 就是不能工作，永远是直连(应该还要配置其它内容)
+{
+  "log": {
+    "disabled": false,
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "final": "proxy",
+    "strategy": "ipv4_only",
+    "independent_cache": true,
+    "rules": [
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "fakeip"
+      },
+      {
+        "domain": "google.com",
+        "server": "google",
+        "strategy": "prefer_ipv6"
+      },
+      {
+        "domain": "google.com",
+        "server": "google",
+        "client_subnet": "1.1.1.1"
+      }
+    ],
+    "servers": [
+      {
+        "tag": "local",
+        "type": "local"
+      },
+      {
+        "type": "tcp",
+        "server": "1.1.1.1"
+      },
+      {
+        "tag": "proxy",
+        "type": "udp",
+        "server": "1.1.1.1"
+      },
+      {
+        "type": "tls",
+        "server": "1.1.1.1"
+      },
+      {
+        "type": "https",
+        "server": "1.1.1.1"
+      },
+      {
+        "tag": "DIRECT",
+        "type": "https",
+        "server": "223.5.5.5"
+      },
+      {
+        "type": "quic",
+        "server": "1.1.1.1"
+      },
+      {
+        "type": "h3",
+        "server": "1.1.1.1"
+      },
+      {
+        "type": "dhcp"
+      },
+      {
+        "tag": "fakeip",
+        "type": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
+      },
+      {
+        "type": "https",
+        "server": "dns.google",
+        "domain_resolver": "google"
+      },
+      {
+        "type": "udp",
+        "tag": "google",
+        "server": "8.8.8.8"
+      }
+    ]
+  },
+  "ntp": {
+    "enabled": false,
+    "server": "time.apple.com",
+    "server_port": 123,
+    "interval": "30m"
+  },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "listen_port": 2080,
+      "tag": "mixed-in",
+      "type": "mixed"
+    }
+  ],
+  "endpoints": [
+    // ${proxies}
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "rules": [
+      {
+        "outbound": "dns-out",
+        "protocol": "dns"
+      },
+      {
+        "clash_mode": "Global",
+        "outbound": "GLOBAL"
+      },
+      {
+        "clash_mode": "Direct",
+        "outbound": "DIRECT"
+      }
+    ],
+    "default_domain_resolver": {
+      "server": "local",
+      "rewrite_ttl": 60,
+      "client_subnet": "1.1.1.1"
+    }
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true
+    },
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090",
+      "external_ui": "dashboard"
+    }
+  }
+}
